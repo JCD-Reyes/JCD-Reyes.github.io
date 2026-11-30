@@ -59,6 +59,23 @@
   // Store raw GitHub JSON URL
   const jsonUrl = "https://raw.githubusercontent.com/JCD-Reyes/JCD-Reyes.github.io/refs/heads/main/events.json";
 
+  // Helper function: Converts Unix timestamps (seconds) into readable dates/times
+  function formatUnixTime(unixSeconds, timeZone) {
+    // JavaScript Date expects milliseconds, so multiply Unix seconds by 1000
+    const date = new Date(unixSeconds * 1000);
+    
+    return date.toLocaleString("en-US", {
+      timeZone: timeZone,
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short"
+    });
+  }
+  
   // Fetch JSON data from the URL
   fetch(jsonUrl)
     .then(response => {
@@ -70,25 +87,44 @@
     .then(jsonData => {
       // Get tournament title
       const tournament = jsonData.data.tournament;
-
+      const firstEventSlug = tournament.events[0]?.slug || "";
+      const tournamentPath = firstEventSlug.split("/event/")[0];
+      const tournamentUrl = tournamentPath ? `https://start.gg{tournamentPath}` : "#";
+      
       // Get tournament banner
       const bannerObj = tournament.images.find(img => img.type === "banner") || tournament.images[0];
       const imageUrl = bannerObj ? bannerObj.url : "";
 
-      // Get tournament description
-      const descriptionText = tournament.description || tournament.rules || "No description provided for this event.";
+      // Get start and end times
+      const formattedStart = formatUnixTime(tournament.startAt, tournament.timezone);
+      const formattedEnd = formatUnixTime(tournament.endAt, tournament.timezone);
 
       // Get list of brackets
       const bracketsListHTML = tournament.events
-        .map(event => `<li>${event.name}</li>`)
-        .join(""); // Combine the array of strings into one HTML block
+        .map(event => {
+          const eventUrl = `https://start.gg{event.slug}`;
+          return `<li><a href="${eventUrl}" target="_blank" rel="noopener noreferrer">${event.name}</a></li>`;
+        })
+        .join("");
 
       // Build final HTML
       const container = document.getElementById("event-container");
       container.innerHTML = `
-        <h3>${tournament.name}</h3>
-        ${imageUrl ? `<img src="${imageUrl}" alt="${tournament.name} Banner">` : ""}
-        <p>${descriptionText}</p>
+        <h3>
+          <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">${tournament.name}</a>
+        </h3>
+        
+        ${imageUrl ? `
+          <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">
+            <img src="${imageUrl}" alt="${tournament.name} Banner">
+          </a>
+        ` : ""}
+        
+        <p>
+          <strong>Starts:</strong> ${formattedStart}<br>
+          <strong>Ends:</strong> ${formattedEnd}<br>
+        </p>
+
         <h4>Brackets / Games:</h4>
         <ul>
           ${bracketsListHTML}
