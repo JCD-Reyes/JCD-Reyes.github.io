@@ -568,7 +568,8 @@ details > summary::-webkit-details-marker /* Safari */ {
 #event-container {
   display: block;
   margin: auto;
-  width: max-content;
+  width: fit-content;
+  white-space: nowrap;
 }
 
 #event-container img {
