@@ -37,7 +37,7 @@
         <h1>321 FGC</h1>
       </header>
       <br>
-      <ul id="events"></ul>
+      <div id="event-container">Loading event details...</div>
       <br>
       <table>        
         <tr><td><img width=40 src="assets/contact-discord.png" alt="Discord"></td><td><a href="https://discord.gg/TWrp5Gzffe">discord.gg/TWrp5Gzffe</a></td></tr>
@@ -56,12 +56,49 @@
 
 <!-- Custom Scripts -->
 <script>
-fetch('./events.json')
-  .then(r => r.json())
-  .then(({ data }) => {
-    document.getElementById('events').innerHTML = data.tournament.events
-      .map(e => `<li><a href="https://start.gg{e.slug}">${e.name}</a></li>`).join('');
-  });
+  // Store raw GitHub JSON URL
+  const jsonUrl = "https://raw.githubusercontent.com/JCD-Reyes/JCD-Reyes.github.io/refs/heads/main/events.json";
+
+  // Fetch JSON data from the URL
+  fetch(jsonUrl)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+      return response.json(); // Convert the raw response into a usable JS object
+    })
+    .then(jsonData => {
+      // Get tournament title
+      const tournament = jsonData.data.tournament;
+
+      // Get tournament banner
+      const bannerObj = tournament.images.find(img => img.type === "banner") || tournament.images[0];
+      const imageUrl = bannerObj ? bannerObj.url : "";
+
+      // Get tournament description
+      const descriptionText = tournament.description || tournament.rules || "No description provided for this event.";
+
+      // Get list of brackets
+      const bracketsListHTML = tournament.events
+        .map(event => `<li>${event.name}</li>`)
+        .join(""); // Combine the array of strings into one HTML block
+
+      // Build final HTML
+      const container = document.getElementById("event-container");
+      container.innerHTML = `
+        <h3>${tournament.name}</h3>
+        ${imageUrl ? `<img src="${imageUrl}" alt="${tournament.name} Banner">` : ""}
+        <p>${descriptionText}</p>
+        <h4>Brackets / Games:</h4>
+        <ul>
+          ${bracketsListHTML}
+        </ul>
+      `;
+    })
+    .catch(error => {
+      console.error("Error fetching JSON:", error);
+      document.getElementById("event-container").innerText = "Failed to load event data.";
+    });
 </script>
 </body>
 </html>
