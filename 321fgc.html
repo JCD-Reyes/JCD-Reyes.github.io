@@ -99,10 +99,8 @@
       const imageUrl = bannerObj ? bannerObj.url : "";
 
       // Get location
-      const locVenueName = tournament.venueName;
-      const locVenueAddress = tournament.venueAddress;
-      const locCity = tournament.city;
-      const locAddrState = tournament.addrState;
+      const venue = tournament.venueName + " -" || "";
+      const address = tournament.venueAddress;
       
       // Get start and end times
       const formattedStart = formatUnixTime(tournament.startAt, tournament.timezone);
@@ -130,7 +128,7 @@
         ` : ""}
         
         <p>
-          <strong>Location:</strong> ${locVenueName} - ${locVenueAddress}, ${locCity}, ${locAddrState}<br>
+          <strong>Location:</strong> ${venue} ${address}<br>
           <strong>Starts:</strong> ${formattedStart}<br>
           <strong>Ends:</strong> ${formattedEnd}<br>
         </p>
