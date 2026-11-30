@@ -568,7 +568,7 @@ details > summary::-webkit-details-marker /* Safari */ {
 #event-container {
   display: block;
   margin: auto;
-  width: fit-content;
+  width: max-content;
 }
 
 #event-container img {
