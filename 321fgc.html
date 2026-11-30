@@ -39,6 +39,8 @@
       <br>
       <div id="event-container">Loading event details...</div>
       <br>
+      <hr />
+      <br>
       <table>        
         <tr><td><img width=40 src="assets/contact-discord.png" alt="Discord"></td><td><a href="https://discord.gg/TWrp5Gzffe">discord.gg/TWrp5Gzffe</a></td></tr>
         <tr><td><img width=40 src="assets/contact-startgg.png" alt="Start.gg"></td><td><a href="https://www.start.gg/hub/321fgc/schedule">start.gg/hub/321fgc/schedule</a></td></tr>
@@ -87,9 +89,10 @@
     .then(jsonData => {
       // Get tournament title
       const tournament = jsonData.data.tournament;
+      const firstEvent = tournament.events.at(0);
       const firstEventSlug = tournament.events[0]?.slug || "";
-      const tournamentPath = firstEventSlug.split("/event/")[0];
-      const tournamentUrl = tournamentPath ? `https://start.gg{tournamentPath}` : "#";
+      const tournamentPath = firstEventSlug.split("/event/").at(0);
+      const tournamentUrl = tournamentPath ? "https://start.gg" + tournamentPath : "#";
       
       // Get tournament banner
       const bannerObj = tournament.images.find(img => img.type === "banner") || tournament.images[0];
@@ -101,9 +104,9 @@
 
       // Get list of brackets
       const bracketsListHTML = tournament.events
-        .map(event => {
-          const eventUrl = `https://start.gg{event.slug}`;
-          return `<li><a href="${eventUrl}" target="_blank" rel="noopener noreferrer">${event.name}</a></li>`;
+        .map(function(event) {
+          const eventUrl = "https://start.gg" + event.slug;
+          return '<li><a href="' + eventUrl + '" target="_blank" rel="noopener noreferrer">' + event.name + '</a></li>';
         })
         .join("");
 
@@ -124,7 +127,8 @@
           <strong>Starts:</strong> ${formattedStart}<br>
           <strong>Ends:</strong> ${formattedEnd}<br>
         </p>
-
+        
+        <br>
         <h4>Brackets / Games:</h4>
         <ul>
           ${bracketsListHTML}
