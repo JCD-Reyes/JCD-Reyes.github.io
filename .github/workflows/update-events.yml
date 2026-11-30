@@ -22,7 +22,7 @@ jobs:
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
             -H "Authorization: Bearer $TOKEN" \
-            -d '{"query":"{ tournament(slug: \"321fight\") { name startAt endAt timezone rules images { url type } events { name slug startAt } } }"}' \
+            -d '{"query":"{ tournament(slug: \"321fight\") { name startAt endAt timezone venueName venueAddress city addrState countryCode rules images { url type } events { name slug startAt } } }"}' \
             -o events.json
 
       - name: Commit updated events.json
