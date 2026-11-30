@@ -18,11 +18,11 @@ jobs:
         env:
           TOKEN: ${{ secrets.STARTGG_TOKEN }}
         run: |
-          curl -s -L --post301 -X POST https://api.start.gg/gql/alpha \
+          curl -s -L --post301 -X POST https://start.gg \
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
             -H "Authorization: Bearer $TOKEN" \
-            -d '{"query":"{ tournament(slug: \"321fight\") { events { name slug } } }"}' \
+            -d '{"query":"{ tournament(slug: \"321fight\") { name startAt endAt timezone rules images { url type } events { name slug startAt } } }"}' \
             -o events.json
 
       - name: Commit updated events.json
