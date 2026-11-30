@@ -41,7 +41,7 @@
       <br>
       <hr />
       <br>
-      <table>        
+      <table>
         <tr><td><img width=40 src="assets/contact-discord.png" alt="Discord"></td><td><a href="https://discord.gg/TWrp5Gzffe">discord.gg/TWrp5Gzffe</a></td></tr>
         <tr><td><img width=40 src="assets/contact-startgg.png" alt="Start.gg"></td><td><a href="https://www.start.gg/hub/321fgc/schedule">start.gg/hub/321fgc/schedule</a></td></tr>
         <tr><td><img width=40 src="assets/contact-twitch.png" alt="Twitch.tv"></td><td><a href="https://www.twitch.tv/321fgc">twitch.tv/321fgc</a></td></tr>
@@ -92,12 +92,18 @@
       const firstEvent = tournament.events.at(0);
       const firstEventSlug = tournament.events[0]?.slug || "";
       const tournamentPath = firstEventSlug.split("/event/").at(0);
-      const tournamentUrl = tournamentPath ? "https://start.gg" + tournamentPath : "#";
+      const tournamentUrl = tournamentPath ? "https://start.gg/" + tournamentPath : "#";
       
       // Get tournament banner
       const bannerObj = tournament.images.find(img => img.type === "banner") || tournament.images[0];
       const imageUrl = bannerObj ? bannerObj.url : "";
 
+      // Get location
+      const locVenueName = tournament.venueName;
+      const locVenueAddress = tournament.venueAddress;
+      const locCity = tournament.city;
+      const locAddrState = tournament.addrState;
+      
       // Get start and end times
       const formattedStart = formatUnixTime(tournament.startAt, tournament.timezone);
       const formattedEnd = formatUnixTime(tournament.endAt, tournament.timezone);
@@ -105,7 +111,7 @@
       // Get list of brackets
       const bracketsListHTML = tournament.events
         .map(function(event) {
-          const eventUrl = "https://start.gg" + event.slug;
+          const eventUrl = "https://start.gg/" + event.slug;
           return '<li><a href="' + eventUrl + '" target="_blank" rel="noopener noreferrer">' + event.name + '</a></li>';
         })
         .join("");
@@ -124,6 +130,7 @@
         ` : ""}
         
         <p>
+          <strong>Location:</strong> ${locVenueName} - ${locVenueAddress}, ${locCity}, ${locAddrState}<br>
           <strong>Starts:</strong> ${formattedStart}<br>
           <strong>Ends:</strong> ${formattedEnd}<br>
         </p>
