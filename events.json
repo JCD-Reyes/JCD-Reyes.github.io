@@ -1,1 +1,10 @@
-{"data":{"tournament":{"events":[{"name":"Tekken 8 Singles","slug":"tournament\/3-2-1-fight-40-5-11-21-26\/event\/tekken-8-singles"},{"name":"Avatar Legends","slug":"tournament\/3-2-1-fight-40-5-11-21-26\/event\/avatar-legends"},{"name":"SF6 Singles","slug":"tournament\/3-2-1-fight-40-5-11-21-26\/event\/sf6-singles"}]}},"extensions":{"cacheControl":{"version":1,"hints":[{"path":["tournament"],"maxAge":300,"scope":"PRIVATE"}]},"queryComplexity":4},"actionRecords":[]}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Cannot POST /</pre>
+</body>
+</html>
