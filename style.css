@@ -570,16 +570,13 @@ details > summary::-webkit-details-marker /* Safari */ {
   margin: auto;
   width: fit-content;
   white-space: nowrap;
+  text-align:center;
 }
 
 #tournament-banner {
   display: block;
   height: 200px;
   width: auto;
-}
-
-.321text {
-  text-align:center;
 }
 
 /*---------------------------
