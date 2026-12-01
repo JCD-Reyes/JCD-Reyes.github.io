@@ -2,7 +2,7 @@ name: Update start.gg Events
 
 on:
   schedule:
-    - cron: '0 6 * * *' # Runs daily at 6:00 AM UTC
+    - cron: '0 6 * * 1,4'
   workflow_dispatch:    # Adds a manual "Run workflow" button in GitHub
 
 permissions:
