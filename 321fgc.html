@@ -93,10 +93,6 @@
       const firstEventSlug = tournament.events[0]?.slug || "";
       const tournamentPath = firstEventSlug.split("/event/").at(0);
       const tournamentUrl = tournamentPath ? "https://start.gg/" + tournamentPath : "#";
-      
-      // Get tournament banner
-      const bannerObj = tournament.images.find(img => img.type === "banner") || tournament.images[0];
-      const imageUrl = bannerObj ? bannerObj.url : "";
 
       // Get location
       const venue = tournament.venueName + " -" || "";
@@ -120,12 +116,8 @@
         <h3>
           <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">${tournament.name}</a>
         </h3>
-        
-        ${imageUrl ? `
-          <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">
-            <img src="${imageUrl}" alt="${tournament.name} Banner">
-          </a>
-        ` : ""}
+        <br>
+        <img src="tournament-image.png" alt="Tournament Banner">
         
         <p>
           <strong>Location:</strong> ${venue} ${address}<br>
