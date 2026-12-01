@@ -25,9 +25,17 @@ jobs:
             -d '{"query":"{ tournament(slug: \"321fight\") { name startAt endAt timezone venueName venueAddress city addrState countryCode rules images { url type } events { name slug startAt } } }"}' \
             -o events.json
 
-      - name: Commit updated events.json
+            # Extract the banner image URL (falls back to profile image if no banner exists)
+            IMG_URL=$(jq -r '(.data.tournament.images[] | select(.type=="banner") | .url) // .data.tournament.images[0].url // empty' events.json)
+  
+            # Download the image locally if a URL was found
+            if [ -n "$IMG_URL" ]; then
+              curl -s -L "$IMG_URL" -o tournament-image.png
+            fi
+          
+      - name: Commit updated events.json and image
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@://github.com"
-          git add events.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Update start.gg events" && git push)
+          git add events.json tournament-image.png
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update start.gg events and image" && git push)
