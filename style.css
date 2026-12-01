@@ -572,11 +572,10 @@ details > summary::-webkit-details-marker /* Safari */ {
   white-space: nowrap;
 }
 
-#event-container img {
-  contain: inline-size;
-  width: 100%;
-  height: auto;
+#tournament-banner {
   display: block;
+  height: 200px;
+  width: auto;
 }
 
 /*---------------------------
