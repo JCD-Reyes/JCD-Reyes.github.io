@@ -578,6 +578,10 @@ details > summary::-webkit-details-marker /* Safari */ {
   width: auto;
 }
 
+.321text {
+  text-align:center;
+}
+
 /*---------------------------
 --- Fightstick
 ---------------------------*/
