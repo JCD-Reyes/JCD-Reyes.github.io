@@ -7,43 +7,62 @@ Original Key: A
 Starting Note: -6 1 2 3 3
 
 [CHORDS]
-  DM7 2224      GM7 0222      AM7 2444      F#m7 2424      C#m7 4444      A 2100
+  DM7  2224      C#m7 4444      Bm7 2222      AM7 2444      GM7 0222      C#7 1112
+  F#m7 2424      Em7  0202      A7  0100      E   4442
 
 [INTRO]
-  DM7  DM7  DM7  GM7/A  GM7/A
+  DM7  C#m7  DM7  AM7  GM7/A  GM7/A
 
 [VERSE 1]
-             DM7      DM7                        AM7
+             DM7      C#m7                       Bm7
   Do you remember the twenty-first night of September
-           AM7                        DM7          DM7                   GM7/A
+           AM7                        DM7          C#m7                  GM7/A GM7/A
   Love was changing the minds of pretenders, while chasing the clouds away
  
 [VERSE 2]
-                     DM7                                    AM7
+                  DM7            C#m7                       Bm7
   Our hearts were ringing in the key that our souls were singing
-                                        DM7                                    GM7/A -
-  As we danced in the night, do you remember, how the stars stole the night away,     ah ah ah-ah
+        AM7                      DM7           C#m7                     GM7/A GM7/A
+  As we danced in the night, remember, how the stars stole the night away,     ah ah ah-ah
  
-[CHORUS 1] (Double time)
-  DM7      F#m7                 C#m7     F#m7                  DM7      F#m7                 GM7/A  GM7/A
+[CHORUS 1] (Double-time)
+  DM7      C#7                  F#m7     Em7           A7      DM7      C#7                  GM7/A GM7/A
   Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+
+[INTERLUDE] x 2
+  DM7         C#m7          Bm7         AM7
+  Baduda badu, baduda badu, baduda badu, baduda
 
 [VERSE 3]
-                    DM7             DM7                        AM7
+                    DM7             C#m7                       Bm7
   My thoughts are with you, holding hands with your heart to see you
-       AM7                            DM7          DM7                          GM7/A
-  Only blue talk and love, do you remember, how we knew our love was here to stay            
+       AM7                     DM7          C#m7                     GM7/A GM7/A
+  Only blue talk and love, remember, how we knew love was here to stay            
  
 [VERSE 4]
-          DM7               DM7                       AM7
+          DM7               C#m7                      Bm7
   Now December, found the love that we shared in September
-       AM7                            DM7       DM7                         GM7/A -
-  Only blue talk and love, please remember, the true love that we share today,     ah ah ah-ah
- 
-[CHORUS 2] x 2 (Same as Chorus 1, but "badeya" are triplets on repeat)
-  DM7      F#m7                 C#m7     F#m7                  DM7      F#m7                 GM7/A  GM7/A
-  Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+       AM7                            DM7       C#m7                   GM7/A GM7/A
+  Only blue talk and love, please remember, the true love we share today,     ah ah ah-ah
 
-[OUTRO] x 2
-  A                 DM7             A                 DM7    (A)
-  Ba de ya ba de ya, badeya badeya, ba de ya ba de ya, badeya
+[CHORUS 2] (Second line, "badeya" are triplets)
+  DM7      C#7                  F#m7     Em7           A7      DM7      C#7                  GM7/A GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+  DM7      C#7                  F#m7     Em7           A7      DM7      C#7                        GM7/A GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - golden dreams were shiny days
+
+[BRIDGE]
+Bm7                  E           C#m7            F#m7
+  The bells were ringing, uh huh, our souls were singin
+Bm7                C#m7             GM7/A GM7/A
+  Do you remember, never a cloudy day, yow
+
+[CHORUS 3] (Same as Chorus 2)
+  DM7      C#7                  F#m7     Em7           A7      DM7      C#7                  GM7/A GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+  DM7      C#7                  F#m7     Em7           A7      DM7      C#7                        GM7/A GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - golden dreams were shiny days
+
+[OUTRO] x 2 (Double-time)
+  DM7         C#m7          Bm7         AM7
+  Baduda badu, baduda badu, baduda badu, baduda
