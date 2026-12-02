@@ -120,12 +120,14 @@ h1 {
 }
 
 h3 {
-  margin-left: 5%;
+  width: 90%;
+  margin: auto;
   color: #FFCC66;
 }
 
 h4 {
-  margin-left: 5%;
+  width: 90%;
+  margin: auto;
   color: #FFFFFF;
 }
 
@@ -929,7 +931,7 @@ img-credit {
   .pg {width: 98%; max-width: 100%; margin: 0 auto;}
   .pg p, ul {width: 98%;}
   .band-member {width: 90%;}
-  h2, h3, h4 {margin-left: 1%;}
+  h2, h3, h4 {width: 98%;}
 }
 
 /*---------------------------
