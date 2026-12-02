@@ -1,72 +1,49 @@
 September
-Artist: Earth, Wind & Fire
-Genre: Disco
+Rendition Artist: JC Reyes, Sunset Sound
+Original Artist: Earth, Wind & Fire
+Genre: Reggae
 Transcribed Key: A
 Original Key: A
-Starting Note: -6 1 2 3
+Starting Note: -6 1 2 3 3
 
 [CHORDS]
+  DM7 2224      GM7 0222      AM7 2444      F#m7 2424      C#m7 4444      A 2100
 
-[Verse 1]
-           Dmaj7  C#m7  Bm7
-  Do you remember
-      C#m7 F#m7             Dmaj7  C#m7  Bm7
-  the 21st night of September?
-  C#m7                               F#m7      Dmaj7  C#m7  Bm7
-  Love was changing the minds of pretenders
-  C#m7       C#7/E#  F#m7   Gmaj7/A
-  While chasing the clouds away
+[INTRO]
+  DM7  DM7  DM7  GM7/A  GM7/A
+
+[VERSE 1]
+             DM7      DM7                        AM7
+  Do you remember the twenty-first night of September
+           AM7                        DM7          DM7                   GM7/A
+  Love was changing the minds of pretenders, while chasing the clouds away
  
-[Verse 2]
-  N.C.            Dmaj7     C#m7  Bm7
-  Our hearts were ringing
-         C#m7        F#m7             Dmaj7  C#m7  Bm7
-  In the key that our souls were singing
-  C#m7           F#m7         Dmaj7  C#m7  Bm7
-  As we danced in the night,
-  Dmaj7                C#m7         Bm7    Gmaj7/A
-  Remember, how the stars stole the night away
+[VERSE 2]
+                     DM7                                    AM7
+  Our hearts were ringing in the key that our souls were singing
+                                        DM7                                    GM7/A -
+  As we danced in the night, do you remember, how the stars stole the night away,     ah ah ah-ah
  
-[Chorus]
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - say do you remember
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - dancing in September
-  Bm7   E7   C#m7          F#m7 Gmaj7/A
-  Ba de ya - never was a cloudy day
-  Bm7   E7   C#m7          F#m7
-  Ba de ya
+[CHORUS 1] (Double time)
+  DM7      F#m7                 C#m7     F#m7                  DM7      F#m7                 GM7/A  GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+
+[VERSE 3]
+                    DM7             DM7                        AM7
+  My thoughts are with you, holding hands with your heart to see you
+       AM7                            DM7          DM7                          GM7/A
+  Only blue talk and love, do you remember, how we knew our love was here to stay            
  
-[Verse 3]
-                    Dmaj7  C#m7  Bm7
-  My thoughts are with you
-          C#m7            F#m7    Dmaj7  C#m7  Bm7
-  Holding hands with your heart to see you
-           C#m7      F#m7
-  Only blue talk and love,
-  Dmaj7  C#m7  Bm7  C#m7          C#7/E#       F#m7     Gmaj7/A
-  Remember                 how we knew love was here to stay
+[VERSE 4]
+          DM7               DM7                       AM7
+  Now December, found the love that we shared in September
+       AM7                            DM7       DM7                         GM7/A -
+  Only blue talk and love, please remember, the true love that we share today,     ah ah ah-ah
  
-[Verse 4]
-      Dmaj7  C#m7  Bm7            C#m7     F#m7          Dmaj7  C#m7  Bm7
-  Now December         found the love that we shared in September
-        C#m7     F#
-  Only blue talk and love,
-  Dmaj7  C#m7  Bm7  C#m7        C#7/E#       F#m7      Gmaj7/A
-  Remember                    the true love we share today
- 
-[Chorus]
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - say do you remember
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - dancing in September
-  Bm7   E7   C#m7          F#m7 Gmaj7/A
-  Ba de ya - never was a cloudy day
- 
-[Chorus]
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - say do you remember
-  Bm7   E7   C#m7          F#m7
-  Ba de ya - dancing in September
-  Bm7   E7   C#m7          F#m7 Gmaj7/A
-  Ba de ya - never was a cloudy day
+[CHORUS 2] x 2 (Same as Chorus 1, but "badeya" are triplets on repeat)
+  DM7      F#m7                 C#m7     F#m7                  DM7      F#m7                 GM7/A  GM7/A
+  Badeya - say do you remember, badeya - dancing in September, badeya - never was a cloudy day
+
+[OUTRO] x 2
+  A                 DM7             A                 DM7    (A)
+  Ba de ya ba de ya, badeya badeya, ba de ya ba de ya, badeya
