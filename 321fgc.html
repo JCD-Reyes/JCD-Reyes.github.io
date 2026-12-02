@@ -113,9 +113,7 @@
       // Build final HTML
       const container = document.getElementById("event-container");
       container.innerHTML = `
-        <h3>
-          <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">${tournament.name}</a>
-        </h3>
+        <h3><a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer">${tournament.name}</a></h3>
         
         <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer"><img id="tournament-banner" src="tournament-image.png" alt="Tournament Banner"></a>
         
@@ -126,10 +124,8 @@
         </p>
         
         <br>
-        <h4>Brackets / Games:</h4>
-        <ul style="list-style: none; padding-left: 0;">
-          ${bracketsListHTML}
-        </ul>
+        <h3><u>Brackets</u></h3>
+        <ul style="list-style: none; padding-left: 0; padding-top: 0;">${bracketsListHTML}</ul>
       `;
     })
     .catch(error => {
