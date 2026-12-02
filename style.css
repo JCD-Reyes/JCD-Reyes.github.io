@@ -568,15 +568,15 @@ details > summary::-webkit-details-marker /* Safari */ {
 #event-container {
   display: block;
   margin: auto;
-  width: fit-content;
-  white-space: nowrap;
+  width: 90%;
   text-align:center;
 }
 
 #tournament-banner {
   display: block;
-  height: 200px;
-  width: auto;
+  margin: auto;
+  width: 100%;
+  max-width: 1000px;
 }
 
 /*---------------------------
