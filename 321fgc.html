@@ -92,10 +92,9 @@
       const firstEvent = tournament.events.at(0);
       const firstEventSlug = tournament.events[0]?.slug || "";
       const tournamentPath = firstEventSlug.split("/event/").at(0);
-      const tournamentUrl = tournamentPath ? "https://start.gg/" + tournamentPath : "#";
+      const tournamentUrl = tournamentPath ? "https://start.gg/" + tournamentPath + "/details" : "#";
 
       // Get location
-      const venue = tournament.venueName + " -" || "";
       const address = tournament.venueAddress;
       
       // Get start and end times
@@ -118,7 +117,7 @@
         <a href="${tournamentUrl}" target="_blank" rel="noopener noreferrer"><img id="tournament-banner" src="tournament-image.png" alt="Tournament Banner"></a>
         
         <p>
-          <strong>Location:</strong> ${venue} ${address}<br>
+          <strong>Location:</strong> ${address}<br>
           <strong>Starts:</strong> ${formattedStart}<br>
           <strong>Ends:</strong> ${formattedEnd}<br>
         </p>
