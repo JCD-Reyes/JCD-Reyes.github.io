@@ -62,17 +62,17 @@
   const jsonUrl = "https://raw.githubusercontent.com/JCD-Reyes/JCD-Reyes.github.io/refs/heads/main/events.json";
 
   // Helper function: Converts Unix timestamps (seconds) into readable dates/times
-  function formatUnixTime(unixSeconds, timeZone, type) {
+  function formatUnixTime(unixSeconds, timeZone, timeOrDate) {
     // JavaScript Date expects milliseconds, so multiply Unix seconds by 1000
     const date = new Date(unixSeconds * 1000);
 
-    if (type == 1) { // Return time
+    if (timeOrDate == 1) { // Return time
       return date.toLocaleString("en-US", {
         timeZone: timeZone,
         hour: "numeric",
         minute: "2-digit",
       });
-    } else if (type == 2) { // Return date
+    } else if (timeOrDate == 2) { // Return date
       return date.toLocaleString("en-US", {
         timeZone: timeZone,
         weekday: "short",
