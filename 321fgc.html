@@ -62,20 +62,25 @@
   const jsonUrl = "https://raw.githubusercontent.com/JCD-Reyes/JCD-Reyes.github.io/refs/heads/main/events.json";
 
   // Helper function: Converts Unix timestamps (seconds) into readable dates/times
-  function formatUnixTime(unixSeconds, timeZone) {
+  function formatUnixTime(unixSeconds, timeZone, type) {
     // JavaScript Date expects milliseconds, so multiply Unix seconds by 1000
     const date = new Date(unixSeconds * 1000);
-    
-    return date.toLocaleString("en-US", {
-      timeZone: timeZone,
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      timeZoneName: "short"
-    });
+
+    if (type == 1) { // Return time
+      return date.toLocaleString("en-US", {
+        timeZone: timeZone,
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    else if (type == 2) { // Return date
+      return date.toLocaleString("en-US", {
+        timeZone: timeZone,
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
   }
   
   // Fetch JSON data from the URL
@@ -98,8 +103,9 @@
       const address = tournament.venueAddress;
       
       // Get start and end times
-      const formattedStart = formatUnixTime(tournament.startAt, tournament.timezone);
-      const formattedEnd = formatUnixTime(tournament.endAt, tournament.timezone);
+      const formattedDate = formatUnixTime(tournament.startAt, tournament.timezone, 2);
+      const formattedStart = formatUnixTime(tournament.startAt, tournament.timezone, 1);
+      const formattedEnd = formatUnixTime(tournament.endAt, tournament.timezone, 1);
 
       // Get list of brackets
       const bracketsListHTML = tournament.events
@@ -118,8 +124,9 @@
         
         <p>
           <strong>Location:</strong> ${address}<br>
-          <strong>Starts:</strong> ${formattedStart}<br>
-          <strong>Ends:</strong> ${formattedEnd}<br>
+          <strong>Day:</strong> ${formattedDate}<br>
+          <strong>Time:</strong> ${formattedStart} - ${formattedEnd}<br>
+          <strong>Cost:</strong> $5 per bracket, FREE for casuals/spectacting<br>
         </p>
         
         <br>
