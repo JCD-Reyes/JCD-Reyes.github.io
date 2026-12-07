@@ -108,6 +108,9 @@
             error: function(xhr) {$('#login-error').fadeIn();}
           });
         }
+      }  catch (err) {
+        console.error("Login failed:", err);
+        $('#login-error').fadeIn();
       }
     }
   });
