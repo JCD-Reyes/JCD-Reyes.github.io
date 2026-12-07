@@ -87,10 +87,10 @@
       if (!enteredPw) return;
 
       try {
-        const first  = enteredPw.slice[0];
-        const second = enteredPw.slice[1];
-        const third  = enteredPw.slice[2];
-        const fourth = enteredPw.slice[3];
+        const first  = enteredPw[0];
+        const second = enteredPw[1];
+        const third  = enteredPw[2];
+        const fourth = enteredPw[3];
         const answer = (first * ((second + 32) + (third / 2) - (fourth * 3)));
 
         // Get passwords file
