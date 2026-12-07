@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The keys to the castle">
   <meta name="author" content="J.C. Reyes">
-  <meta property="og:title" content="JCD-Reyes - Passwords"> 
+  <meta property="og:title" content="JCD-Reyes - Login"> 
   <meta property="og:description" content="The keys to the castle"> 
   <meta property="og:image" content="assets/jcd-reyes.png"> 
   <meta property="og:url" content="https://jcd-reyes.github.io/pw.html"> 
@@ -87,31 +87,27 @@
       if (!enteredPw) return;
 
       try {
-        // SHA-256 hash user input
-        const msgUint8 = new TextEncoder().encode(enteredPw);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        const first  = Number(enteredPw.slice(0, 1));
+        const second = Number(enteredPw.slice(1, 2));
+        const third  = Number(enteredPw.slice(2, 3));
+        const fourth = Number(enteredPw.slice(3, 4));
+        const answer = (first * ((second + 32) + (third / 2) - (fourth * 3)));
 
         // Get passwords file
-        $.ajax({
-          url: `assets/${hashHex}`,
-          dataType: 'text',
-          success: function(data) {
-            $('#pg-login').hide();
-            $('#pg-pw').show();
-            $('#login-error').hide();
-            $('#pw-div').text(data);
-            createTable("pw-div", "pw-table", false, true);
-          },
-          error: function(xhr) {
-            // If the server throws a 404 (Not Found), the token file does not exist
-            $('#login-error').fadeIn();
-          }
-        });
-      } catch (err) {
-        console.error("Crypto function failed:", err);
-        $('#login-error').fadeIn();
+        if (answer == 45) {
+          $.ajax({
+            url: `assets/login`,
+            dataType: 'text',
+            success: function(data) {
+              $('#pg-login').hide();
+              $('#pg-pw').show();
+              $('#login-error').hide();
+              $('#pw-div').text(data);
+              createTable("pw-div", "pw-table", false, true);
+            },
+            error: function(xhr) {$('#login-error').fadeIn();}
+          });
+        }
       }
     }
   });
