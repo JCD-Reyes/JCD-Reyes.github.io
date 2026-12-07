@@ -87,6 +87,7 @@
       if (!enteredPw) return;
 
       try {
+        // Use equation to validate password
         const first = Number(enteredPw[0]);
         const second = Number(enteredPw[1]);
         const third = Number(enteredPw[2]);
@@ -94,7 +95,7 @@
         const answer = (first * ((second + 32) + (third / 2) - (fourth * 3)));
 
         // Get passwords file
-        if (answer == 45 && enteredpw.length == 4) {
+        if (answer == 45 && enteredPw.length == 4) {
           $.ajax({
             url: `assets/login`,
             dataType: 'text',
