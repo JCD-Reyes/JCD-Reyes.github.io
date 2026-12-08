@@ -55,7 +55,7 @@
   const testButton = document.getElementById("test-button");
   const clockBox = document.getElementById("clock-display");
   const message = document.getElementById("clock-message");
-  var alarm = new Audio("assets/alarm.wav");
+  var alarm;
   startTime();
   
   function startTime() {
@@ -68,17 +68,17 @@
     // Leave work at 2:45pm Mon-Thurs and 1:45pm on Friday
     if ((d > 0 && d < 5 && h == 14 && m == 45 && s < 1) || 
         (d == 5 && h == 13 && m == 45 && s < 1)) {
-      ringAlarm();
+      ringAlarm("assets/alarm.wav");
       message.textContent = "Time to go home.";
     } // 10:00am and 1:30pm Mon-Fri stretch break
     else if ((h == 9 && m == 30 && s < 1) || 
              (h == 13 && m == 30 && s < 1)) {
-      ringAlarm();
+      ringAlarm("assets/jd-habibi.mp3");
       message.textContent = "Break time, Habibi.";
     } // 8:00am breakfast and 12:00pm lunch
     else if ((h == 8 && m == 0 && s < 1) ||
              (h == 12 && m == 00 && s < 1)) {
-      ringAlarm();
+      ringAlarm("assets/eat-it.mp3");
       message.textContent = "Just eat it.";
     } /*// Hourly alarm
     else if (m < 1 && s < 1) {
@@ -99,12 +99,14 @@
   }
 
   // Play alarm sound
-  function ringAlarm() {
+  function ringAlarm(fileName) {
+    alarm = new Audio(fileName);
     alarm.play();
     alarm.loop = true;
     stopButton.disabled = false;
     testButton.disabled = true;
     clockBox.style.borderColor = "#D85B5F";
+    message.classList.add("blink-red");
   }
 
   // Stop alarm sound
@@ -115,6 +117,7 @@
     testButton.disabled = false;
     clockBox.style.borderColor = "#FFCC66";
     message.textContent = "Are you staying hydrated and nourished?";
+    message.classList.remove("blink-red");
   }
 </script>
 </body>
