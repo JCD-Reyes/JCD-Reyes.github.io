@@ -722,6 +722,15 @@ img-credit {
   width: 200px;
 }
 
+.blink-red {
+  animation: color-flash 1s infinite;
+}
+
+@keyframes color-flash {
+  0%, 100% { color: red; }
+  50% { color: white; }
+}
+
 /*---------------------------
 --- Resume
 ---------------------------*/
