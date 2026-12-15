@@ -5,7 +5,7 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="List of songs played by our band, Sunset Sound.">
+  <meta name="description" content="List of songs played live">
   <meta name="author" content="J.C. Reyes">
   <title>JCD-Reyes - Setlist</title>
   <link rel="icon" href="assets/icon-jcd-reyes.png">
@@ -16,35 +16,23 @@
   <script src="src/createTable/createTable.js"></script>
   <script type="application/javascript">    
     function createAllTables() {
-      createTable("setlist-main", "setlist-table", true);
-      createTable("setlist-extra", "setlist-table", false);
+      createTable("setlist-main", "setlist-table", false);
       createTable("setlist-learning", "setlist-table", false);
-      createTable("setlist-jc", "setlist-table", false);
-      createTable("setlist-luke", "setlist-table", false);
 
       // Enable sorting feature on tables
       const tableMain = document.getElementById("table-main");
-      const tableExtra = document.getElementById("table-extra");
       const tableLearn = document.getElementById("table-learn");
-      const tableJC = document.getElementById("table-jc");
-      const tableLuke = document.getElementById("table-luke");
       
       if (tableMain && tableMain.classList.contains("sortTable")) addSortListeners([tableMain]);
-      if (tableExtra && tableExtra.classList.contains("sortTable")) addSortListeners([tableExtra]);
       if (tableLearn && tableLearn.classList.contains("sortTable")) addSortListeners([tableLearn]);
-      if (tableJC && tableJC.classList.contains("sortTable")) addSortListeners([tableJC]);
-      if (tableLuke && tableLuke.classList.contains("sortTable")) addSortListeners([tableLuke]);
     }
 
     window.onload = function () {
       $("#sidebar-wrapper").load("sidebar.html");
 
       const filesToLoad = [
-        { url: "setlists/list-main.tsv", divId: "setlist-main" },
-        { url: "setlists/list-extra.tsv",        divId: "setlist-extra" },
+        { url: "setlists/list-main.tsv",         divId: "setlist-main" },
         { url: "setlists/list-learning.tsv",     divId: "setlist-learning" },
-        { url: "setlists/list-jc.tsv",           divId: "setlist-jc" },
-        { url: "setlists/list-luke.tsv",         divId: "setlist-luke" },
       ];
 
       const loadPromises = filesToLoad.map(file =>
@@ -80,9 +68,6 @@
       <br>
       <div id="setlist-main"></div><br>
       <details><summary>Learning</summary><div id="setlist-learning"></div></details><br>
-      <details><summary>Extra Songs</summary><div id="setlist-extra"></div></details><br>
-      <details><summary>JC Songs</summary><div id="setlist-jc"></div></details><br>
-      <details><summary>Luke Songs</summary><div id="setlist-luke"></div></details><br>
     </div>
   </div>
   
