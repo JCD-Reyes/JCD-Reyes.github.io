@@ -852,7 +852,7 @@ img-credit {
   margin: auto;
 }
 
-#pg-list details > table {
+details table {
   width: 100%;
 }
 
