@@ -84,7 +84,7 @@ function createTable(divId, tableId, numbered, basic) {
           } // Internal link provided
           else {
             if (hasYT) {
-              finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "&" + ytSlug + "</a></td>";
+              finalHtml += "<td><a href=\"chords.html?" + cols[0] + "&" + ytSlug + "\">" + cols[j] + "</a></td>";
             } else {
               finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "</a></td>";
             }
