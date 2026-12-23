@@ -18,6 +18,7 @@ Calls:     N/A
 Arguments: divId     The ID of the div to read from and write to.
            tableId   The ID of the table for styling.
            numbered  Whether or not the table should be numbered.
+           basic     A basic table does not require parsing.
 Comments:  N/A
 -------------------------------------------------------------------------------
 Date        Programmer  Change
@@ -44,7 +45,7 @@ function createTable(divId, tableId, numbered, basic) {
   var cols = rows[0].split("\t");
   if (numbered) finalHtml += "<th>#</th>";
 
-  // Iterate through column headers, skip column 0 if not a basic table
+  // Iterate through column headers, skip column 0 and 1 if not a basic table
   for (i = iStart; i < cols.length; i++) {
     finalHtml += ("<th>" + cols[i] + "</th>");
   }
@@ -58,10 +59,19 @@ function createTable(divId, tableId, numbered, basic) {
       finalHtml += "<tr>";
       if (numbered) finalHtml += "<td>" + i + "</td>";
   
-      // Iterate through columns, skip column 0 if not a basic table
-      for (j = iStart; j < cols.length; j++) {      
+      // Iterate through columns, skip column 0 and 1 if not a basic table
+      for (j = iStart; j < cols.length; j++) {
         // First element has a hyperlink
         if (j === 1 && !basic) {
+          // YouTube link provided
+          if (cols[j].includes("http")) {
+            finalHtml += "<td><a href=\"" + cols[j] + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
+          } // No YT link provided
+          else {
+            finalHtml += "<td></td>";
+          }
+        }
+        else if (j === 2 && !basic) {
           // External link provided for chord sheet
           if (cols[0].includes("http")) {
             finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "</a></td>";
