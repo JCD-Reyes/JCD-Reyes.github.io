@@ -69,7 +69,7 @@ function createTable(divId, tableId, numbered, basic) {
           // YouTube link provided
           if (cols[j].includes("http")) {
             hasYT = true;
-            ytLink = col[j];
+            ytLink = cols[j];
             ytSlug = ytLink.split("=")[1];
             finalHtml += "<td><a href=\"" + ytLink + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
           } // No YT link provided
