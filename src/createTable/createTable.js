@@ -58,23 +58,33 @@ function createTable(divId, tableId, numbered, basic) {
       cols = rows[i].split("\t");
       finalHtml += "<tr>";
       if (numbered) finalHtml += "<td>" + i + "</td>";
+      var ytLink = "";
+      var ytSlug = "";
+      var hasYT = false;
   
       // Iterate through columns, skip column 0 and 1 if not a basic table
-      for (j = iStart; j < cols.length; j++) {
-        // First element has a hyperlink
+      for (j = iStart; j < cols.length; j++) {        
+        // First element has the YouTube link
         if (j === 1 && !basic) {
           // YouTube link provided
           if (cols[j].includes("http")) {
-            finalHtml += "<td><a href=\"" + cols[j] + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
+            hasYT = true;
+            ytLink = col[j];
+            ytSlug = ytLink.split("=")[1];
+            finalHtml += "<td><a href=\"" + ytLink + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
           } // No YT link provided
           else {
             finalHtml += "<td></td>";
           }
-        }
+        } // Second element is the chords link
         else if (j === 2 && !basic) {
           // External link provided for chord sheet
           if (cols[0].includes("http")) {
-            finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "</a></td>";
+            if (hasYT) {
+              finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "&" + ytSlug + "</a></td>";
+            } else {
+              finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "</a></td>";
+            }
           } // Internal link provided
           else {
             finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "</a></td>";
@@ -82,6 +92,7 @@ function createTable(divId, tableId, numbered, basic) {
         } // Every other row is regular text
         else {
           finalHtml += "<td>" + cols[j] + "</td>";
+          hasYT = false;
         }
       }
   
