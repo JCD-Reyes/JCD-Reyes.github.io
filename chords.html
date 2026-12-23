@@ -87,7 +87,8 @@
       if (hasYT) {
         const ytContainer = document.getElementById("yt-container");
         const ytPlayer = document.getElementById("yt-player");
-        player.src = `https://youtube-nocookie.com{ytSlug}`;
+        ytPlayer.src = `https://youtube-nocookie.com{ytSlug}`;
+        ytContainer.style.display = "block";
       }
       
       jQuery.get("setlists/list-main.tsv", function(listText) {
