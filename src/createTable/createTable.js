@@ -71,7 +71,7 @@ function createTable(divId, tableId, numbered, basic) {
             hasYT = true;
             ytLink = cols[j];
             ytSlug = ytLink.split("=")[1];
-            finalHtml += "<td><a href=\"" + ytLink + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
+            finalHtml += "<td><a target="_blank" href=\"" + ytLink + "\"><img src=\"assets/icon-yt.png\" style=\"height: 1em; width: auto;\"></a></td>";
           } // No YT link provided
           else {
             finalHtml += "<td></td>";
