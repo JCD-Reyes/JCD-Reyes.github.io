@@ -80,14 +80,14 @@ function createTable(divId, tableId, numbered, basic) {
         else if (j === 2 && !basic) {
           // External link provided for chord sheet
           if (cols[0].includes("http")) {
-            if (hasYT) {
-              finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "&" + ytSlug + "</a></td>";
-            } else {
-              finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "</a></td>";
-            }
+            finalHtml += "<td><a href=\"" + cols[0] + "\">" + cols[j] + "</a></td>";
           } // Internal link provided
           else {
-            finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "</a></td>";
+            if (hasYT) {
+              finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "&" + ytSlug + "</a></td>";
+            } else {
+              finalHtml += "<td><a href=\"chords.html?" + cols[0] + "\">" + cols[j] + "</a></td>";
+            }
           }
         } // Every other row is regular text
         else {
