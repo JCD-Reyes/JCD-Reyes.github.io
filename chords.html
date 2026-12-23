@@ -51,7 +51,10 @@
     }
     
     window.onload = function() {
-      var songID = document.location.href.split('?').pop();
+      var metaData = document.location.href.split('?').pop();
+      var hasYT = metaData.includes('&');
+      var songID = hasYT ? metaData.split('&')[0] : metaData;
+      var ytSlug = hasYT ? metaData.split('&')[1] : "";
       var firstChar = songID.charAt(0);
       var query = "songs/";
 
