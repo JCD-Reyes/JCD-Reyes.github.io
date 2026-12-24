@@ -552,13 +552,13 @@ details > summary::-webkit-details-marker /* Safari */ {
 }
 
 #yt-container {
-  width: 90%;
+  width: 93%;
   margin: auto;
 }
 
 #yt-player {
   width: 100%;
-  height: auto;
+  height: 100%;
   max-width: 450px;
   border: 0;
 }

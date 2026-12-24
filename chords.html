@@ -87,7 +87,7 @@
       if (hasYT) {
         const ytContainer = document.getElementById("yt-container");
         const ytPlayer = document.getElementById("yt-player");
-        ytPlayer.src = "https://www.youtube.com/watch?v=" + ytSlug;
+        ytPlayer.src = "https://www.youtube.com/embed/" + ytSlug;
         ytContainer.style.display = "block";
       }
       
@@ -142,7 +142,7 @@
           <td align="right"><a href="javascript:void(0);" onclick="printDiv()">Print Page</a></td>
         </tr>
       </table>
-      
+
       <br>
       <div id="yt-container" style="display: none;">
         <iframe id="yt-player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
