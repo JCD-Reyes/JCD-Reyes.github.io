@@ -551,6 +551,18 @@ details > summary::-webkit-details-marker /* Safari */ {
   text-decoration: none;
 }
 
+#yt-container {
+  width: 90%;
+  margin: auto;
+}
+
+#yt-player {
+  width: 100%;
+  height: auto;
+  max-width: 450px;
+  border: 0;
+}
+
 /*---------------------------
 --- 321 FGC
 ---------------------------*/
@@ -929,7 +941,8 @@ details table {
   #pg-resume h2 {margin-left: 0%;}
   #song-nav {width: 100%;}
   #ukulele-chords {margin-left: 1%;}
-  #toc_container {width: 98%}
+  #yt-container {width: 98%;}
+  #toc_container {width: 98%;}
   #ld-band {width: 98%;}
   #pg-sunset table {width: 98%;}
   #sunset-calendar {width: 98%;}

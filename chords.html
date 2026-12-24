@@ -83,11 +83,11 @@
       slIndex = 0;
       const setlist = [];
 
-      // If there's a YT video, embed it
+      // If there's a YT video, embed it an iframe
       if (hasYT) {
         const ytContainer = document.getElementById("yt-container");
         const ytPlayer = document.getElementById("yt-player");
-        ytPlayer.src = `https://youtube-nocookie.com{ytSlug}`;
+        ytPlayer.src = "https://www.youtube.com/watch?v=" + ytSlug;
         ytContainer.style.display = "block";
       }
       
@@ -142,14 +142,15 @@
           <td align="right"><a href="javascript:void(0);" onclick="printDiv()">Print Page</a></td>
         </tr>
       </table>
+      
+      <br>
+      <div id="yt-container" style="display: none;">
+        <iframe id="yt-player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+        </iframe>
+      </div>
 
       <div id="ukulele-chords"></div>
       <div id="setlist-nav" style="display: none;"></div>
-      <div id="yt-container" style="display: none;">
-        <iframe id="yt-player" style="position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: 450px; border: 0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
-        </iframe>
-      </div>
       <button id="viewButton" onclick="changeView()">Change View</button>
     </div>
 
